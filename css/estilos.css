@@ -62,8 +62,12 @@ p,li{text-wrap:pretty}
 .cine-foto .fondo{display:none}
 @media (min-width:981px){
   .cine-foto .fondo{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(36px) saturate(1.1) brightness(.5)}
-  /* 01/12: el ancho sale de la forma de la foto (--ar, ancho/alto), con un tope del 62 % */
-  .cine-foto .nitida{position:absolute;top:0;right:0;width:auto;height:100%;aspect-ratio:var(--ar,1);max-width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  /* 01/12 (José: pegada al borde "quedaba muy recortada a la derecha"): la foto va entera, como un retrato
+     enmarcado, centrada en alto y alineada con el borde derecho del contenido; el ancho sale de su forma (--ar). */
+  .cine-foto .nitida{position:absolute;z-index:2;top:0;bottom:0;margin:auto 0;right:max(28px,calc((100% - 1200px) / 2 + 28px));
+    width:auto;height:min(calc(100% - 112px),760px);aspect-ratio:var(--ar,1);max-width:46%;border-radius:var(--radio);
+    box-shadow:0 34px 70px -24px rgba(0,0,0,.75),0 0 0 1px rgba(230,203,134,.22)}
+  .cine-foto:after{z-index:1}
 }
 .cine-foto:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,13,10,.94) 0%,rgba(14,13,10,.55) 40%,rgba(14,13,10,.05) 72%),linear-gradient(90deg,rgba(14,13,10,.5),rgba(14,13,10,0) 55%)}
 .cine-texto{width:100%;padding-top:120px;padding-bottom:clamp(40px,7vh,80px)}
@@ -342,6 +346,12 @@ p,li{text-wrap:pretty}
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
 
+/* 01/12: entre 881 y 1100 px el menú completo + el botón de WhatsApp no entraban (se cortaba el botón y la página
+   corría de costado). Ahí se saca ese botón: queda el redondo verde, siempre a la vista. */
+@media (max-width:1100px){
+  .barra .btn-chico{display:none}
+}
+
 /* ---------- tablet y celular ---------- */
 @media (max-width:980px){
   .cine{min-height:max(520px,calc(100svh - 140px))}
@@ -369,7 +379,7 @@ p,li{text-wrap:pretty}
   .pie .cols{grid-template-columns:1fr 1fr}
   .cifra b{font-size:clamp(120px,32vw,200px)}
 }
-@media (max-width:880px){
+@media (max-width:900px){
   .menu{display:none;position:absolute;top:78px;left:0;right:0;background:var(--carbon);flex-direction:column;align-items:stretch;padding:8px 18px 20px;border-top:1px solid rgba(230,203,134,.15)}
   .menu.abierta{display:flex}
   .menu a{padding:13px 8px;font-size:17px}
