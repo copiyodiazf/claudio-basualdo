@@ -54,19 +54,22 @@ p,li{text-wrap:pretty}
 @media (max-width:1240px){.menu a{font-size:13.5px;padding:8px 6px}}
 
 /* ---------- portada: pantalla completa con Claudio (19/11: la propuesta 2, la que eligió él) ----------
-   La foto es casi cuadrada: en compu va nítida a la derecha y el resto de la pantalla se llena con la misma
-   foto desenfocada; en el celular la ocupa toda. Al bajar, la foto se aleja y el texto sube (solo CSS). */
+   En compu la foto va nítida a la derecha (con el ancho de su forma) y el resto de la pantalla se llena con
+   la misma foto desenfocada; en el celular la ocupa toda. Al bajar, la foto se aleja y el texto sube (solo CSS). */
 .cine{position:relative;min-height:max(540px,calc(100svh - 118px));display:flex;align-items:flex-end;color:#fff;background:var(--carbon);overflow:hidden;isolation:isolate}
 .cine-foto{position:absolute;inset:0;z-index:-1}
 .cine-foto img{width:100%;height:100%;object-fit:cover}
 .cine-foto .fondo{display:none}
 @media (min-width:981px){
   .cine-foto .fondo{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(36px) saturate(1.1) brightness(.5)}
-  .cine-foto .nitida{position:absolute;top:0;right:0;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  /* 01/12: el ancho sale de la forma de la foto (--ar, ancho/alto), con un tope del 62 % */
+  .cine-foto .nitida{position:absolute;top:0;right:0;width:auto;height:100%;aspect-ratio:var(--ar,1);max-width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 }
 .cine-foto:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,13,10,.94) 0%,rgba(14,13,10,.55) 40%,rgba(14,13,10,.05) 72%),linear-gradient(90deg,rgba(14,13,10,.5),rgba(14,13,10,0) 55%)}
 .cine-texto{width:100%;padding-top:120px;padding-bottom:clamp(40px,7vh,80px)}
 .lugar{font-size:16px;color:var(--oro-claro);font-weight:600}
+/* 01/12: la foto nueva es más clara (cielo y pasto): una sombra suave para que el texto se lea siempre */
+.cine-texto .lugar,.cine-nombre,.cine .bajada{text-shadow:0 1px 14px rgba(14,13,10,.55)}
 .cine-nombre{color:#fff;font-size:clamp(56px,8.4vw,136px);line-height:.92;letter-spacing:-.02em;margin:12px 0 18px;max-width:11ch}
 .cine .bajada{font-size:clamp(17px,1.5vw,20px);color:#ECE6D8;max-width:58ch;margin-bottom:6px}
 .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -310,6 +313,22 @@ p,li{text-wrap:pretty}
 .otro .c{width:42px;height:42px;border-radius:50%;background:var(--carbon);color:var(--oro);display:grid;place-items:center;font-size:19px;flex:none}
 .compartir{margin-top:36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--gris)}
 
+/* flyers de sus redes (01/12): cada uno con su forma, sin recortar las letras; al tocarlo se ve grande */
+.flyers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.flyers.uno{grid-template-columns:minmax(0,460px);justify-content:center}
+.flyer{display:block;aspect-ratio:var(--ar);border-radius:12px;overflow:hidden;background:#DCD7CB;box-shadow:0 10px 28px -18px rgba(20,18,14,.55);transition:transform .25s,box-shadow .25s;cursor:zoom-in}
+.flyer img{width:100%;height:100%;object-fit:cover}
+.flyer:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(20,18,14,.6)}
+.flyer:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.mas-redes{margin-top:26px}
+.mas-redes a{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--carbon)}
+.visor{padding:0;border:0;background:transparent;overflow:visible;max-width:min(94vw,860px);max-height:94svh;margin:auto}
+.visor::backdrop{background:rgba(20,18,14,.88)}
+.visor img{display:block;width:auto;height:auto;max-width:min(94vw,860px);max-height:calc(100svh - 130px);border-radius:10px}
+/* la X va arriba de la imagen, para no tapar las letras del flyer */
+.visor .cerrar{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,18,14,.8);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
+.visor .cerrar:focus-visible{outline:3px solid var(--oro)}
+
 .barra-movil{display:none}
 
 /* ---------- transiciones entre páginas (respuesta a un toque) ---------- */
@@ -342,6 +361,8 @@ p,li{text-wrap:pretty}
   .familias{grid-template-columns:repeat(2,1fr)}
   .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
   .alumnos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flyers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .flyers.uno{grid-template-columns:minmax(0,460px)}
   .pasos{grid-template-columns:1fr}
   .pasos li + li{padding-left:0;border-left:0;border-top:1px solid var(--linea)}
   .otros{grid-template-columns:1fr}

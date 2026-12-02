@@ -78,4 +78,18 @@ document.querySelectorAll('[data-compartir]').forEach(b => {
   })
 })
 
+// ---- flyers: se ven grandes en el visor (sin JS, o sin <dialog>, el enlace abre la imagen sola)
+const visor = document.querySelector('dialog.visor')
+if (visor?.showModal) {
+  const grande = visor.querySelector('img')
+  document.querySelectorAll('a.flyer').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault()
+    grande.src = a.href
+    grande.alt = a.querySelector('img')?.alt || ''
+    visor.showModal()
+  }))
+  // se cierra con la X, tocando afuera de la imagen o con Escape (eso ya lo hace el <dialog>)
+  visor.addEventListener('click', e => { if (e.target === visor || e.target.closest('.cerrar')) visor.close() })
+}
+
 document.querySelectorAll('.anio').forEach(el => { el.textContent = new Date().getFullYear() })
