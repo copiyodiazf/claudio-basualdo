@@ -316,6 +316,14 @@ p,li{text-wrap:pretty}
 .otro{display:flex;align-items:center;gap:14px;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:16px 18px;text-decoration:none;font-weight:700;color:var(--carbon)}
 .otro .c{width:42px;height:42px;border-radius:50%;background:var(--carbon);color:var(--oro);display:grid;place-items:center;font-size:19px;flex:none}
 .compartir{margin-top:36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--gris)}
+.compartir + .compartir{margin-top:14px}
+.compartir .btn-linea{color:var(--carbon)}
+
+/* invitación a dejar una opinión en su ficha de Google (02/12): en el inicio y al pie de cada servicio */
+.opinar{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:26px 30px}
+.opinar h3{font-size:26px;margin-bottom:4px}
+.opinar p{color:var(--gris);max-width:52ch}
+.btn-opinar .ic{fill:var(--oro);color:var(--oro)}
 
 /* flyers de sus redes (01/12): cada uno con su forma, sin recortar las letras; al tocarlo se ve grande */
 .flyers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
@@ -407,6 +415,8 @@ p,li{text-wrap:pretty}
   .p-escuela,.p-guarderia{grid-row:span 1;height:280px}
   .familias{grid-template-columns:1fr 1fr;gap:12px}
   .familia b{font-size:19px}
+  .opinar{padding:22px 20px}
+  .opinar .btn{width:100%}
   .incluye,.formulario .fila{grid-template-columns:1fr}
   .formulario{padding:22px}
   .pie .cols{grid-template-columns:1fr}
