@@ -35,7 +35,9 @@ document.addEventListener('click', e => {
   if (!a) return
   // de qué parte de la página: el botón flotante o la sección (contacto, servicios…)
   const donde = a.classList.contains('wa-flotante') ? 'botón flotante' : a.closest('[id]')?.id || 'página'
-  contar(a.href.startsWith('tel:') ? 'llamada' : a.href.includes('g.page/r/') ? 'opinion_google' : 'consulta_whatsapp', donde)
+  const evento = a.href.startsWith('tel:') ? 'llamada' : a.href.includes('g.page/r/') ? 'opinion_google' : 'consulta_whatsapp'
+  // 07/12: las consultas y llamadas a Hugo (el hijo de Claudio, con su propio número) se cuentan aparte
+  contar(a.closest('#hugo') ? `${evento}_hugo` : evento, donde)
 })
 
 // ---- consulta guiada → WhatsApp

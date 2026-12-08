@@ -341,6 +341,18 @@ p,li{text-wrap:pretty}
 .visor .cerrar{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,18,14,.8);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
 .visor .cerrar:focus-visible{outline:3px solid var(--oro)}
 
+/* Hugo, el hijo de Claudio (07/12): su flyer y su presentación, con su propio WhatsApp */
+.hugo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hugo-flyer{width:100%;max-width:520px;justify-self:center}
+.hugo-texto{max-width:58ch}
+.hugo-texto .oficio{font-size:17px;font-weight:700;color:var(--oro-texto);margin-bottom:10px}
+.hugo-texto h2{font-size:clamp(34px,4.2vw,54px);margin-bottom:12px}
+.hugo-texto .hugo-lema{font-family:var(--titulo);font-size:clamp(21px,1.9vw,25px);line-height:1.35;color:var(--carbon);margin-bottom:22px}
+.hugo-texto > p{color:#46423A;font-size:18px;margin-bottom:14px}
+.hugo-texto .etiquetas{margin-top:4px}
+.hugo-texto .legado{font-family:var(--titulo);font-size:clamp(20px,1.8vw,24px);line-height:1.4;color:var(--carbon);border-left:3px solid var(--oro);padding:2px 0 2px 22px;margin:28px 0 0}
+.hugo-texto .btn-linea{color:var(--carbon)}
+
 .barra-movil{display:none}
 
 /* ---------- transiciones entre páginas (respuesta a un toque) ---------- */
@@ -381,6 +393,8 @@ p,li{text-wrap:pretty}
   .alumnos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flyers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .flyers.uno{grid-template-columns:minmax(0,460px)}
+  .hugo-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hugo-flyer{max-width:460px}
   .pasos{grid-template-columns:1fr}
   .pasos li + li{padding-left:0;border-left:0;border-top:1px solid var(--linea)}
   .otros{grid-template-columns:1fr}
@@ -417,6 +431,7 @@ p,li{text-wrap:pretty}
   .familia b{font-size:19px}
   .opinar{padding:22px 20px}
   .opinar .btn{width:100%}
+  .hugo-texto > p{font-size:17px}
   .incluye,.formulario .fila{grid-template-columns:1fr}
   .formulario{padding:22px}
   .pie .cols{grid-template-columns:1fr}
